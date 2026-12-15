@@ -1,6 +1,7 @@
 ## Day 1 — 2026-12-16
 **Hours worked:** 1:30 hours
-**Shipped today:** Next.js + TypeScript + Tailwind scaffold, dependencies, CI workflow, Vitest config, env template, types and model catalog skeleton, first push to GitHub.
-**Learned:** Latest Vitest needs @types/node 22+. Next.js 16 has no `next lint`. `.env*` in .gitignore also blocks .env.example unless you add an exception. PowerShell 5 doesn't support `&&`.
-**Stuck on:** Slow npm install, a peer-dependency conflict, and a wrong remote URL.
-**Tomorrow:** Quality tier helpers, cost engine with tests, customer outreach.
+**Shipped today:** Next.js 16 + TypeScript + Tailwind scaffold; Zod, Recharts, Supabase, Resend, Upstash and Vitest installed; CI workflow (lint, typecheck, tests); env template; workload types and model catalog skeleton; quality tier helpers; deterministic cost engine with ordered levers (downgrade, routing, caching, batch, committed discount); 17 passing tests, including a proof that levers are not double-counted.
+**Learned:** Latest Vitest needs @types/node 22+. Next.js 16 has no `next lint`. `.env*` in .gitignore also blocks .env.example unless you add an exception. Next.js generates `LayoutProps` only after a dev or build run, so typecheck can pass locally and fail on a clean CI machine. Routing as I first specified it would almost never trigger, because downgrade already picks the cheapest qualifying model, so I changed routing to use the cheapest tier-2-or-higher model for easy requests.
+**Stuck on:** CI failed five times before going green: a peer-dependency conflict on `npm ci` (fixed with `--legacy-peer-deps`), then the missing `LayoutProps` type (fixed with an explicit layout props type). Also a wrong remote URL on the first push.
+**Assumptions:** Routing sends 60% of requests to the small model (assumed split, not measured). Committed discount is a flat 20%. Cache write costs are ignored for now (simplification). Prices in the catalog are still placeholders and will be filled from official pages.
+**Tomorrow:** Send customer outreach, collect real prices for the six providers, fill in tiers with source URLs, start the workload form with persistence.
