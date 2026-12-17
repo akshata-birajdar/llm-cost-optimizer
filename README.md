@@ -1,36 +1,44 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# LLM Cost Optimizer
 
-## Getting Started
+A free tool that shows how much a team overpays for LLM APIs. Describe your workload (models, volumes, token lengths, task type, quality bar) and get an instant breakdown of cheaper models, caching, batch pricing, routing and committed capacity, with a total monthly and annual saving. Built for engineers and founders who picked one model at launch and never revisited it.
 
-First, run the development server:
+**Live:** <ADD DEPLOYED URL>  ·  **Demo video:** <ADD VIDEO LINK>
+
+## Screenshots
+
+<ADD 3+ SCREENSHOTS: form, results headline, per-line breakdown and lever chart>
+
+## Quick start
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+git clone https://github.com/akshata-birajdar/llm-cost-optimizer.git
+cd llm-cost-optimizer
+npm install        # .npmrc sets legacy-peer-deps
+cp .env.example .env.local   # fill in the values listed below
+npm run dev        # http://localhost:3000
+npm run lint && npm run typecheck && npm test
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Deploy: import the repo into Vercel (framework preset Next.js) and add the environment variables below.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| Variable | Purpose |
+|---|---|
+| `LLM_API_KEY`, `LLM_MODEL` | Server-side key and model for the plain-English intake |
+| `DAILY_LLM_BUDGET_USD` | Hard daily spend cap for the intake endpoint |
+| `SUPABASE_URL`, `SUPABASE_SERVICE_KEY` | Reports and leads storage |
+| `RESEND_API_KEY`, `EMAIL_FROM` | Transactional email |
+| `UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN` | Rate limits and spend counter |
+| `NEXT_PUBLIC_SITE_URL` | Public URL for emails and share links |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+The calculator works with none of these set; they are only needed for the AI intake, saved reports and email.
 
-## Learn More
+## Decisions
 
-To learn more about Next.js, take a look at the following resources:
+1. **Deterministic engine, AI only at the edge.** Cost maths and recommendations are pure TypeScript with injected price and tier tables, so they are testable and reproducible. The LLM is used only to turn free text into form fields, validated against the same Zod schema as the form.
+2. **Levers applied in a fixed order** (downgrade, routing, caching, batch, committed) and each computed on the previous result, so savings on a model you stopped using are never counted. A test proves the lever savings add up to the total.
+3. **Quality tiers from one public benchmark.** Tiers come from the Artificial Analysis Intelligence Index v5 with documented task adjustments, not from my opinion. Models without a score are never recommended. Index versions changed scores sharply (Mistral Large 4: 38 to 25), so the version is recorded.
+4. **Routing uses an assumed 60% easy-request share.** It is an assumption, stated on the results page, and skipped when the user needs frontier quality.
+5. **Hand-built lever chart instead of a chart library.** Plain HTML bars render on the server, add no JavaScript, and are readable as text, which helps accessibility and the Lighthouse score.
+6. **No login, state in the browser first.** The form persists to localStorage and only asks for an email after the user has seen results.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+See `ARCHITECTURE.md`, `PRICING_SOURCES.md`, `MODEL_TIERS.md` and `TESTS.md` for details.

@@ -1,0 +1,16 @@
+You are helping build "LLM Cost Optimizer", a free web app for a take-home assignment.
+Stack: Next.js 16 (App Router), TypeScript strict, Tailwind, Zod 4, Vitest, Supabase, Resend, Upstash Redis.
+Rules:
+- Cost calculation and recommendations are deterministic pure functions in lib/engine. No LLM calls there.
+- The LLM is used ONLY for plain-English intake, via a server route, validated with Zod.
+- NEVER invent prices, benchmark scores or URLs. Read them from data/models.ts and data/benchmarks.ts.
+- Use named exports, not default exports, for data and library modules.
+- Do NOT use the generated PageProps or LayoutProps types (they break typecheck on a clean CI machine). Type props explicitly.
+- Do NOT add eslint-disable comments. Fix the code instead.
+- Do not call setState synchronously inside useEffect.
+- No secrets in client code. All env vars documented in .env.example.
+- Small, typed, testable functions. No `any`.
+- Accessible UI: labels, focus states, contrast, keyboard navigation.
+- Use Zod 4 syntax.
+- Only modify the files the task names. Never touch CI, package.json or docs unless asked.
+- After each task, tell me which files changed and how to test.
