@@ -49,10 +49,9 @@ export const MODELS: ModelInfo[] = [
   { id: "gemini-4-neon", provider: "google", displayName: "Gemini 4 Neon", modelClass: "mid",
     inputPerMTok: 3, outputPerMTok: 15, cacheWritePerMTok: null, cacheReadPerMTok: 0.15,
     batchDiscount: 0.5, pricingUrl: GEMINI_URL, checkedDate: CHECKED },
-  { id: "gemini-3.1-flash-lite", provider: "google", displayName: "Gemini 3.1 Flash-Lite", modelClass: "small",
-    inputPerMTok: 0.25, outputPerMTok: 1.5, cacheWritePerMTok: null, cacheReadPerMTok: 0.025,
-    batchDiscount: 0.5, pricingUrl: GEMINI_URL, checkedDate: CHECKED },
-
+    { id: "gemini-3.5-flash-lite", provider: "google", displayName: "Gemini 3.5 Flash-Lite", modelClass: "small",
+      inputPerMTok: 0.3, outputPerMTok: 2.5, cacheWritePerMTok: null, cacheReadPerMTok: 0.03,
+      batchDiscount: 0.5, pricingUrl: GEMINI_URL, checkedDate: "2026-12-17" },
   // Mistral
   { id: "mistral-large-4", provider: "mistral", displayName: "Mistral Large 4", modelClass: "flagship",
     inputPerMTok: 0.7, outputPerMTok: 2.1, cacheWritePerMTok: null, cacheReadPerMTok: 0.07,

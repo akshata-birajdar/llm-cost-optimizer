@@ -22,7 +22,7 @@ Source: https://platform.claude.com/docs/en/about-claude/pricing
 Source: https://ai.google.dev/gemini-api/docs/pricing
 - Gemini 4 Carbon: $4.00 / $20.00 — cache read $0.20 (introductory $2 / $10 ended Nov 30, 2026)
 - Gemini 4 Neon: $3.00 / $15.00 — cache read $0.15
-- Gemini 3.1 Flash-Lite: $0.25 / $1.50 — cache read $0.025 (page copy dated 2026-06-02; reconfirm on live page)
+- Gemini 3.5 Flash-Lite: $0.30 / $2.50 — cache read $0.03, batch 50% (checked 2026-12-17; released 2026-07-21; replaces 3.1 Flash-Lite, which is scheduled to shut down 2027-05-07)
 - Batch: 50% (paid tier). No cache-write price recorded (null). Storage fees for caching not modelled.
 
 ## Mistral
