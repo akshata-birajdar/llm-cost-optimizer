@@ -50,8 +50,36 @@
 
 **Most surprising thing they said:** They asked for "identification of expensive prompts", meaning cost visibility per prompt rather than only a total per model. For someone with a tiny budget, one badly written prompt matters more than the choice of model.
 
+## 4. Shreyas Raj, RapidXAI (AI automation for clients)
+
+**Approximate monthly LLM spend:** $100-$500 for small-to-medium development and testing; production is higher depending on client traffic.
+
+**What they do:** Builds AI agents, business process automation, customer support workflows and content generation for clients, using OpenAI and Anthropic (including Claude).
+
+**Quotes:**
+- "I think using the same model for every task is not an efficient approach."
+- "Saving API costs shouldn't come at the expense of the client's experience."
+- "the ability to identify which automation workflows are consuming the most money"
+
+**Most surprising thing they said:** An agency's first constraint is reliability for the client, not saving money. They want cost split per client project and per workflow, which a single workload form doesn't give them.
+
+**What it changed in my product:**
+- Workload lines can be named, so each line maps to one workflow or client.
+- The per-line breakdown ranks lines by savings, so the most expensive workflow is visible first.
+- The quality requirement ("must stay frontier", "good enough") is shown at the top of every line recommendation.
+
+## 5. Maitreya Kulkarni, co-founder and co-CTO, Nexolve AI Solutions LLP (AI agents and SaaS)
+
+**Approximate monthly LLM spend:** $100-$300 for development and experimentation, higher in production.
+
+**What they do:** Builds AI agents, SaaS platforms and automation, using LLMs for reasoning, content generation and information extraction.
+
+**Quotes:**
+- "A single user request can trigger multiple LLM calls, retries, and tool executions."
+- "Not every operation needs an expensive model."
+- "reducing unnecessary model calls can sometimes be just as important as switching to cheaper models."
+
+**Most surprising thing they said:** For agent products, the number of calls per user action matters as much as the model choice. My form counts requests, so it would understate agent spend unless the user already knows their real call count.
 
 
-## What I learned across all three
 
-All three would trust a savings tool only if its calculations are transparent and response quality is protected. Only one had looked at caching, and none had used batch pricing, so the report explains each lever in plain English. None runs a large production bill yet, so I still want a conversation with someone whose monthly spend is big enough to matter.
