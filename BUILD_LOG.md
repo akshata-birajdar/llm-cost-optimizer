@@ -1,5 +1,5 @@
 ## Day 1 — 2026-12-16
-**Hours worked:** 1:30 hours
+**Hours worked:** 2:30 hours
 **Shipped today:** Next.js 16 + TypeScript + Tailwind scaffold; Zod, Recharts, Supabase, Resend, Upstash and Vitest installed; CI workflow (lint, typecheck, tests); env template; workload types and model catalog skeleton; quality tier helpers; deterministic cost engine with ordered levers (downgrade, routing, caching, batch, committed discount); 17 passing tests, including a proof that levers are not double-counted.
 **Learned:** Latest Vitest needs @types/node 22+. Next.js 16 has no `next lint`. `.env*` in .gitignore also blocks .env.example unless you add an exception. Next.js generates `LayoutProps` only after a dev or build run, so typecheck can pass locally and fail on a clean CI machine. Routing as I first specified it would almost never trigger, because downgrade already picks the cheapest qualifying model, so I changed routing to use the cheapest tier-2-or-higher model for easy requests.
 **Stuck on:** CI failed five times before going green: a peer-dependency conflict on `npm ci` (fixed with `--legacy-peer-deps`), then the missing `LayoutProps` type (fixed with an explicit layout props type). Also a wrong remote URL on the first push.

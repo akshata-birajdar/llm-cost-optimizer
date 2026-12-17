@@ -119,7 +119,7 @@ function StatCard({
 }
 
 function BandMessage({ viewModel }: { viewModel: ResultsViewModel }) {
-  const { band, headline, hasUnscoredLine } = viewModel;
+  const { band, headline } = viewModel;
   const percent = formatPercent(headline.savingsPercent);
   const monthly = formatUsd(headline.monthlySavings);
 
@@ -177,8 +177,8 @@ function BandMessage({ viewModel }: { viewModel: ResultsViewModel }) {
           <p className="mt-2">
             {headline.monthlySavings <= 0
               ? "On today's prices we could not find a cheaper option that meets your quality requirement, and we are not going to invent savings."
-              : headline.savingsPercent >= 0.2
-                ? `That is a ${percent} cut in percentage terms, but at this spend it is a few dollars a month. It is probably not worth much engineering time.`
+              : headline.savingsPercent >= 0.1
+                ? `You'd cut ${percent}, but that's only about ${monthly} a month. It is probably not worth much engineering time.`
                 : "At this spend, switching is probably not worth the engineering time."}
           </p>
           <p className="mt-3 text-zinc-700">
@@ -191,14 +191,6 @@ function BandMessage({ viewModel }: { viewModel: ResultsViewModel }) {
             with report saving.
           </p>
         </div>
-      ) : null}
-
-      {hasUnscoredLine ? (
-        <p className="rounded-2xl border border-amber-300 bg-amber-50 p-5 text-amber-950">
-          At least one of your models has no quality score in our benchmark data.
-          For those lines we do not recommend a downgrade, but caching, batch
-          pricing and committed capacity still apply.
-        </p>
       ) : null}
 
       {/* Anchor for the lead capture form added in the next step. */}
