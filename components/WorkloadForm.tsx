@@ -3,6 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { getModel, MODELS } from "@/data/models";
+import { IntakeBox } from "@/components/IntakeBox";
 import { emptyLine, fieldErrors, parseWorkload } from "@/lib/schema";
 import {
   clearWorkload,
@@ -216,6 +217,13 @@ function WorkloadEditor({ initial }: { initial: Workload | null }) {
     setSaved(false);
   }
 
+  function applyIntake(next: WorkloadLine[]): void {
+    commit(next);
+    setTouched({});
+    setSubmitted(false);
+    setSummary([]);
+  }
+
   function handleCalculate(): void {
     setSubmitted(true);
     const result = parseWorkload(lines);
@@ -232,6 +240,8 @@ function WorkloadEditor({ initial }: { initial: Workload | null }) {
   }
 
   return (
+    <div className="flex flex-col gap-6">
+    <IntakeBox onApply={applyIntake} />
     <form
       noValidate
       onSubmit={(event) => {
@@ -303,6 +313,7 @@ function WorkloadEditor({ initial }: { initial: Workload | null }) {
           : "Changes save on this device once every field is valid."}
       </p>
     </form>
+    </div>
   );
 }
 
