@@ -23,7 +23,7 @@ Deploy: import the repo into Vercel (framework preset Next.js) and add the envir
 
 | Variable | Purpose |
 |---|---|
-| `LLM_API_KEY`, `LLM_MODEL` | Server-side key and model for the plain-English intake |
+| `GEMINI_API_KEY`, `GEMINI_MODEL` | Server-side Gemini key and model (default `gemini-3.5-flash-lite`) for the plain-English intake |
 | `DAILY_LLM_BUDGET_USD` | Hard daily spend cap for the intake endpoint |
 | `SUPABASE_URL`, `SUPABASE_SERVICE_KEY` | Reports and leads storage |
 | `RESEND_API_KEY`, `EMAIL_FROM` | Transactional email |

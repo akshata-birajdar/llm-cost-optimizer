@@ -13,7 +13,7 @@ The brief's minimums: cost engine (5+, including the no-double-counting proof) i
 | tests/catalog.test.ts | 4 | Model catalog structure: unique ids, source URL and date, prices, every provider covered |
 | tests/engine.test.ts | 8 | Cost engine: hand-computed baselines, downgrade respects tiers, caching on the post-downgrade model, batch share only, no double counting, already-efficient, routing, workload totals |
 | tests/format.test.ts | 11 | Money, percent and label formatting; model ids replaced by display names |
-| tests/intake-route.test.ts | 8 | POST /api/intake end to end with a faked provider: forced tool call, key never echoed, 503 without key, fail closed in production, 502 on error or invalid data, 413 oversize, 400 malformed |
+| tests/intake-route.test.ts | 8 | POST /api/intake end to end with a faked provider: JSON response schema, key never echoed, 503 without key, fail closed in production, 502 on error or invalid data, 413 oversize, 400 malformed |
 | tests/intake-run.test.ts | 16 | Intake flow with fake LLM: empty and over-long input, no key, fail-closed, rate limit, daily budget, timeout, provider error, invalid output; spend guards and cost bounds |
 | tests/intake-schema.test.ts | 14 | LLM output validation: valid output, non-JSON, wrong shape, unknown model, bad enums, negative tokens, shares out of range, rounding, inferred cleanup |
 | tests/results.test.ts | 13 | Results view model: savings bands at $50 and $1,000, lever totals, honest quality notes, unscored models |
@@ -57,7 +57,7 @@ The brief's minimums: cost engine (5+, including the no-double-counting proof) i
 
 ### tests/intake-route.test.ts
 
-- POST /api/intake calls the provider with a forced tool call and returns validated lines
+- POST /api/intake calls the provider with a JSON response schema and returns validated lines
 - POST /api/intake never echoes the API key in a response
 - POST /api/intake returns 503 and never calls the provider when no key is set
 - POST /api/intake fails closed in production when Redis is not configured
