@@ -1,19 +1,20 @@
-﻿import "server-only";
+import "server-only";
+import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 
-import { createClient } from "@supabase/supabase-js";
+/** True when both private Supabase variables are set. */
+export function isSupabaseConfigured(): boolean {
+  return Boolean(process.env.SUPABASE_URL && process.env.SUPABASE_SERVICE_KEY);
+}
 
-export function createSupabaseServerClient() {
-  const supabaseUrl = process.env.SUPABASE_URL;
-  const serviceKey = process.env.SUPABASE_SERVICE_KEY;
+let client: SupabaseClient | undefined;
 
-  if (!supabaseUrl || !serviceKey) {
-    throw new Error("Supabase environment variables are not configured.");
-  }
-
-  return createClient(supabaseUrl, serviceKey, {
-    auth: {
-      autoRefreshToken: false,
-      persistSession: false,
-    },
+/** Server-only Supabase client using the service key. Never import in client code. */
+export function getSupabase(): SupabaseClient | null {
+  const url = process.env.SUPABASE_URL;
+  const key = process.env.SUPABASE_SERVICE_KEY;
+  if (!url || !key) return null;
+  client ??= createClient(url, key, {
+    auth: { persistSession: false, autoRefreshToken: false },
   });
+  return client;
 }

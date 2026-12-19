@@ -14,10 +14,12 @@ interface ResultsViewProps {
   viewModel: ResultsViewModel;
   /** "private" shows editing links; "public" is the shareable version. */
   mode: "private" | "public";
+  /** Lead form (private) or "run your own" call to action (public). */
+  capture?: React.ReactNode;
 }
 
 /** Presentational results page. It reads no storage, so any page can render it. */
-export function ResultsView({ viewModel, mode }: ResultsViewProps) {
+export function ResultsView({ viewModel, mode, capture }: ResultsViewProps) {
   const { headline } = viewModel;
 
   return (
@@ -59,7 +61,7 @@ export function ResultsView({ viewModel, mode }: ResultsViewProps) {
         </div>
       </section>
 
-      <BandMessage viewModel={viewModel} />
+      <BandMessage viewModel={viewModel} capture={capture} />
 
       <section aria-labelledby="levers-heading" className="flex flex-col gap-4">
         <h2 id="levers-heading" className="text-2xl font-semibold text-zinc-900">
@@ -118,7 +120,13 @@ function StatCard({
   );
 }
 
-function BandMessage({ viewModel }: { viewModel: ResultsViewModel }) {
+function BandMessage({
+  viewModel,
+  capture,
+}: {
+  viewModel: ResultsViewModel;
+  capture?: React.ReactNode;
+}) {
   const { band, headline } = viewModel;
   const percent = formatPercent(headline.savingsPercent);
   const monthly = formatUsd(headline.monthlySavings);
@@ -185,16 +193,12 @@ function BandMessage({ viewModel }: { viewModel: ResultsViewModel }) {
             Prices change often. We can tell you when something drops for your
             stack.
           </p>
-          {/* TODO(step: lead capture): replace with the real price-drop signup form. */}
-          <p className="mt-1 text-sm text-zinc-600">
-            The &ldquo;tell me when prices drop for my stack&rdquo; signup goes live
-            with report saving.
-          </p>
         </div>
       ) : null}
 
-      {/* Anchor for the lead capture form added in the next step. */}
-      <div id="get-report" />
+      <div id="get-report" className="scroll-mt-6">
+        {capture}
+      </div>
     </section>
   );
 }

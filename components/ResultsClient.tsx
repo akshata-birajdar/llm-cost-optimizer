@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useSyncExternalStore } from "react";
 import { MODELS } from "@/data/models";
 import { ResultsView } from "@/components/ResultsView";
+import { SaveShare } from "@/components/SaveShare";
 import { analyseWorkload } from "@/lib/engine";
 import { buildResultsViewModel, type ResultsViewModel } from "@/lib/results";
 import {
@@ -90,5 +91,11 @@ export function ResultsClient() {
     );
   }
 
-  return <ResultsView viewModel={analysis.viewModel} mode="private" />;
+  return (
+    <ResultsView
+      viewModel={analysis.viewModel}
+      mode="private"
+      capture={<SaveShare workload={saved.workload} band={analysis.viewModel.band} />}
+    />
+  );
 }
