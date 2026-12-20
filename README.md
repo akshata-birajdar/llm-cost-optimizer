@@ -13,6 +13,12 @@ Gemini converts it into structured workload details.
 
 ![AI Workload Intake](ai-workload-intake.png)
 
+### 2. Workload Configuration & Cost Calculator
+
+Users can configure multiple LLM workload lines by selecting providers, models, monthly requests, input and output tokens, and task types. They can also set quality requirements, caching and batch processing preferences before calculating potential savings.
+
+![Workload Configuration](workload-configuration.png)
+
 ## Quick start
 
 ```bash
