@@ -2,7 +2,7 @@
 
 A free tool that shows how much a team overpays for LLM APIs. Describe your workload (models, volumes, token lengths, task type, quality bar) and get an instant breakdown of cheaper models, caching, batch pricing, routing and committed capacity, with a total monthly and annual saving. Built for engineers and founders who picked one model at launch and never revisited it.
 
-**Live:** <ADD DEPLOYED URL>  ·  **Demo video:** <ADD VIDEO LINK>
+**Live:** https://llm-cost-optimizer-lilac.vercel.app/  ·  **Demo video:** <ADD VIDEO LINK>
 
 ## Screenshots
 

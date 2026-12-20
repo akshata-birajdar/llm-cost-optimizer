@@ -2,7 +2,7 @@
 
 Run everything: `npm test` (Vitest). Lint and type-check: `npm run lint` and `npm run typecheck`. CI runs all three on every push to main.
 
-**92 automated tests across 10 files, all passing.** None call a real LLM or a real price page: the intake tests use a faked provider response, and the cost-engine tests use fake prices with hand-computed expectations in comments.
+**100 automated tests across 12 files, all passing.** None call a real LLM or a real price page: the intake tests use a faked provider response, and the cost-engine tests use fake prices with hand-computed expectations in comments.
 
 The brief's minimums: cost engine (5+, including the no-double-counting proof) is `tests/engine.test.ts`; LLM output validation (2+) is `tests/intake-schema.test.ts` and `tests/intake-run.test.ts`.
 
@@ -12,10 +12,12 @@ The brief's minimums: cost engine (5+, including the no-double-counting proof) i
 |---|---|---|
 | tests/catalog.test.ts | 4 | Model catalog structure: unique ids, source URL and date, prices, every provider covered |
 | tests/engine.test.ts | 8 | Cost engine: hand-computed baselines, downgrade respects tiers, caching on the post-downgrade model, batch share only, no double counting, already-efficient, routing, workload totals |
+| tests/ids.test.ts | 3 | Report ids: 12 URL-safe characters, no repeats, unsafe ids rejected |
 | tests/format.test.ts | 11 | Money, percent and label formatting; model ids replaced by display names |
 | tests/intake-route.test.ts | 8 | POST /api/intake end to end with a faked provider: JSON response schema, key never echoed, 503 without key, fail closed in production, 502 on error or invalid data, 413 oversize, 400 malformed |
 | tests/intake-run.test.ts | 16 | Intake flow with fake LLM: empty and over-long input, no key, fail-closed, rate limit, daily budget, timeout, provider error, invalid output; spend guards and cost bounds |
 | tests/intake-schema.test.ts | 14 | LLM output validation: valid output, non-JSON, wrong shape, unknown model, bad enums, negative tokens, shares out of range, rounding, inferred cleanup |
+| tests/leads.test.ts | 5 | Lead form validation: email normalisation, bad email, bad report id, spend band and company length, blank optional fields |
 | tests/results.test.ts | 13 | Results view model: savings bands at $50 and $1,000, lever totals, honest quality notes, unscored models |
 | tests/schema.test.ts | 7 | Form and workload schema validation |
 | tests/smoke.test.ts | 1 | Test runner works |
@@ -54,6 +56,20 @@ The brief's minimums: cost engine (5+, including the no-double-counting proof) i
 - model and label helpers has plain-English labels
 - humaniseReason swaps ids and the raw quality keyword for readable text
 - humaniseReason leaves other sentences unchanged
+
+### tests/ids.test.ts
+
+- generates 12 URL-safe characters that pass validation
+- does not repeat across many ids
+- rejects ids that could escape a query or path
+
+### tests/leads.test.ts
+
+- accepts a minimal lead and normalises the email
+- rejects an invalid email with a readable message
+- rejects a malformed report id
+- rejects an unknown spend band and over-long company names
+- turns blank optional fields into undefined
 
 ### tests/intake-route.test.ts
 
