@@ -18,12 +18,25 @@ Gemini converts it into structured workload details.
 Users can configure multiple LLM workload lines by selecting providers, models, monthly requests, input and output tokens, and task types. They can also set quality requirements, caching and batch processing preferences before calculating potential savings.
 
 ![Workload Configuration](workload-configuration.png)
-### 2. LLM Cost Report & Sharing
+### 3. LLM Cost Report & Sharing
 
 Displays current vs. optimised monthly spend and potential annual savings at a glance.
 Users can copy a shareable public link or email the report directly to themselves.
 
 ![LLM Cost Report](llm-cost-report.png)
+
+### 4. Where the Savings Come From
+
+Breaks down monthly savings sequentially across each optimization lever—model downgrade, routing, prompt caching, batch pricing, and committed capacity—so no savings are double-counted.
+
+![Savings Breakdown](savings-breakdown.png)
+
+### 5. Line-by-Line Model Breakdown
+
+Compares your current model against recommended cheaper alternatives with exact monthly savings.
+Includes a side-by-side table of top options, pricing, quality tiers, and trade-offs.
+
+![Line by Line Breakdown](line-by-line-breakdown.png)
 
 ## Quick start
 
