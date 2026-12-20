@@ -6,7 +6,12 @@ A free tool that shows how much a team overpays for LLM APIs. Describe your work
 
 ## Screenshots
 
-<ADD 3+ SCREENSHOTS: form, results headline, per-line breakdown and lever chart>
+### 1. AI-Powered Workload Intake
+
+Users describe their LLM usage in plain English.
+Gemini converts it into structured workload details.
+
+![AI Workload Intake](ai-workload-intake.png)
 
 ## Quick start
 
